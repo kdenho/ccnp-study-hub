@@ -1,4 +1,4 @@
-const CACHE='ccnp-study-hub-v4.5';
+const CACHE='ccnp-study-hub-v4.5.1';
 const assets=['./','./index.html'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
