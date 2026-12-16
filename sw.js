@@ -1,9 +1,10 @@
-const CACHE='ccnp-study-hub-v4.4.3';
-const assets=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='ccnp-study-hub-v4.5';
+const assets=['./','./index.html'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
     await cache.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
+    await Promise.allSettled(['./manifest.webmanifest','./icon-192.png','./icon-512.png'].map(x=>cache.add(x)));
     await self.skipWaiting();
   })());
 });
